@@ -585,7 +585,8 @@ class TorrentManager:
                     root_print = util.format_path(root)
 
                     try:
-                        if util.file_modified_older_than(file_path, remove_age_days):
+                        # ctime, not mtime: moving a file here keeps its old mtime but sets its ctime
+                        if util.file_modified_older_than(file_path, remove_age_days, os.path.getctime):
                             removed += 1
                             file_size = os.path.getsize(file_path)
                             total_size += file_size

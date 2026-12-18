@@ -54,13 +54,13 @@ def days_since(timestamp):
     days_elapsed = elapsed_time / (60 * 60 * 24)
     return round(days_elapsed, 2)
 
-def file_modified_older_than(file_path, num_days):
+def file_modified_older_than(file_path, num_days, get_time=os.path.getmtime):
     try:
 
         days_in_seconds = num_days * 24 * 60 * 60
 
         # Get the file's last modified time
-        file_mod_time = os.path.getmtime(file_path)
+        file_mod_time = get_time(file_path)
 
         # Get the current time and calculate the threshold
         file_age = Current_Time - file_mod_time
